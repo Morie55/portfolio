@@ -1,7 +1,6 @@
 import DownloadIcon from "@/components/DownloadIcon";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import Hero from "@/components/Hero";
-import Navbar from "@/components/Navbar";
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/Reveal";
 import { me, skills, projects, experience } from "@/data/portfolio";
 
@@ -16,7 +15,20 @@ const nav = [
 export default function Page() {
   return (
     <>
-      <Navbar name={me.name} items={nav} />
+      <header className="sticky top-0 z-20 bg-ink/95">
+        <div className="wrap flex flex-wrap items-center justify-between gap-x-6 py-4">
+          <a href="#" className="text-lg font-bold">
+            <span className="text-sky">&lt;/&gt;</span> {me.name}
+          </a>
+          <nav aria-label="Primary" className="flex gap-4 overflow-x-auto py-1 text-sm sm:gap-7">
+            {nav.map(([t, id]) => (
+              <a key={id} href={`#${id}`} className="hover:text-sky">
+                {t}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
       <main>
         <Hero />
         <section id="about" className="bg-slab">
@@ -72,15 +84,13 @@ export default function Page() {
             <StaggerGroup className="grid gap-x-10 gap-y-12 md:grid-cols-2">
               {projects.map((p) => (
                 <StaggerItem key={p.name}>
-                  <article tabIndex={0} className="project-card">
-                    <span aria-hidden="true" className="project-card-line" />
+                  <article className="border-t-2 border-blue pt-6">
                     <h3 className="text-2xl font-semibold">{p.name}</h3>
                     <p className="mt-3 text-mist">{p.text}</p>
                     <p className="mt-3 text-sm text-sky">{p.stack}</p>
                     {p.url && (
                       <a href={p.url} className="more mt-3">
                         <span>View project</span>
-                        <span aria-hidden="true" className="arrow">→</span>
                       </a>
                     )}
                   </article>
@@ -120,8 +130,7 @@ export default function Page() {
                 href={`mailto:${me.email}?subject=Project enquiry`}
                 className="btn-light bg-white text-ink"
               >
-                <span>Email me</span>
-                <span aria-hidden="true" className="arrow">→</span>
+                Email me
               </a>
               <p className="mt-4 break-all">{me.email}</p>
             </Reveal>
@@ -130,10 +139,7 @@ export default function Page() {
       </main>
       <footer className="wrap flex justify-between py-8 text-sm text-mist">
         <span>© {new Date().getFullYear()} {me.name}</span>
-        <a href={me.github} className="link-inline">
-          <span>GitHub</span>
-          <span aria-hidden="true" className="arrow">→</span>
-        </a>
+        <a href={me.github} className="hover:text-sky">GitHub</a>
       </footer>
     </>
   );

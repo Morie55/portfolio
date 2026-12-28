@@ -65,8 +65,7 @@ export default function Hero() {
             }}
           >
             <a href="#work" className="btn-primary bg-blue text-white">
-              <span>See my work</span>
-              <span aria-hidden="true" className="arrow">→</span>
+              See my work
             </a>
             {me.cv && (
               <a
@@ -110,23 +109,14 @@ export default function Hero() {
           <div>
             <h2 className="!text-base text-white">About me</h2>
             <p className="my-2">Computer science graduate and database engineer in Freetown, Sierra Leone.</p>
-            <a href="#about" className="more text-white">
-              <span>Learn more</span>
-              <span aria-hidden="true" className="arrow">→</span>
-            </a>
+            <a href="#about" className="more text-white">Learn more</a>
           </div>
           <div>
             <h2 className="!text-base text-white">My work</h2>
             <p className="my-2">Point of sale, startup platforms and institutional systems.</p>
-            <a href="#work" className="more text-white">
-              <span>Browse projects</span>
-              <span aria-hidden="true" className="arrow">→</span>
-            </a>
+            <a href="#work" className="more text-white">Browse projects</a>
           </div>
-          <a href={me.github} className="more text-white">
-            <span>Follow me on GitHub</span>
-            <span aria-hidden="true" className="arrow">→</span>
-          </a>
+          <a href={me.github} className="more text-white">Follow me on GitHub</a>
         </aside>
       </div>
     </div>

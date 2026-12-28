@@ -1,8 +1,6 @@
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 export const DURATION = {
-  fast: 0.18,
-  medium: 0.22,
   reveal: 0.5,
   heroLine: 0.42,
   heroItem: 0.48,
@@ -33,7 +31,7 @@ export const STAGGER = {
 
 export const VIEWPORT_MARGIN = "0px 0px -48px 0px";
 
-/** Overdamped spring for scroll-linked indicators: smooth with zero bounce */
+/** Overdamped spring for scroll-linked timeline: smooth with zero bounce */
 export const SCROLL_SPRING = {
   stiffness: 260,
   damping: 36,
