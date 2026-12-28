@@ -1,3 +1,4 @@
+import DownloadIcon from "@/components/DownloadIcon";
 import ExperienceTimeline from "@/components/ExperienceTimeline";
 import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
@@ -27,9 +28,9 @@ export default function Page() {
               <p>I build and support database-driven applications, integrate REST APIs, control access by role and keep business data accurate across sales, inventory and records.</p>
               <p className="my-4">B.Sc. in Computer Science, Njala University, January 2023.</p>
               {me.cv && (
-                <a href={me.cv} download className="more text-white">
+                <a href={me.cv} download={me.cvFilename} className="more text-white">
+                  <DownloadIcon />
                   <span>Download CV</span>
-                  <span aria-hidden="true" className="arrow">→</span>
                 </a>
               )}
             </Reveal>

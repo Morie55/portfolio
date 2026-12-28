@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import DownloadIcon from "@/components/DownloadIcon";
 import { me } from "@/data/portfolio";
 import { DURATION, HERO_DELAY, OFFSET } from "@/lib/motion";
 
@@ -57,7 +58,7 @@ export default function Hero() {
             I build web, mobile and database systems that help businesses keep their sales, stock and records accurate.
           </p>
           <div
-            className="hero-rise mt-8"
+            className="hero-rise mt-8 flex flex-wrap items-center gap-3"
             style={{
               animationDuration: `${DURATION.heroItem}s`,
               animationDelay: `${HERO_DELAY.cta}s`,
@@ -67,6 +68,16 @@ export default function Hero() {
               <span>See my work</span>
               <span aria-hidden="true" className="arrow">→</span>
             </a>
+            {me.cv && (
+              <a
+                href={me.cv}
+                download={me.cvFilename}
+                className="btn-outline text-white"
+              >
+                <DownloadIcon />
+                <span>Download CV</span>
+              </a>
+            )}
           </div>
         </div>
 

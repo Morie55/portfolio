@@ -2,7 +2,8 @@ export const me = {
   name: "Morie Keita",
   email: "keitamorie@gmail.com",
   github: "https://github.com/Morie55",
-  cv: "", // e.g. "/cv.pdf" (public copy without referees) shows the download button
+  cv: "/cv/cv.pdf",
+  cvFilename: "Morie_Keita_CV.pdf",
 };
 export const skills = [
   ["Frontend", "React, Next.js, React Native, Expo, TypeScript, JavaScript, Tailwind CSS"],

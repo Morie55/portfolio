@@ -68,31 +68,50 @@ section { padding-block: 6rem; }
 .nav-brand:hover { opacity: 0.9; }
 .nav-brand:active { transform: translateY(1px); }
 
-.arrow {
+.arrow,
+.download-icon {
   display: inline-block;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .btn-primary,
-.btn-light {
+.btn-light,
+.btn-outline {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
+  white-space: nowrap;
   border-radius: 9999px;
   padding: 1rem 1.75rem;
   font-weight: 600;
   transition:
     transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease-out,
+    background-color 180ms ease-out,
     filter 180ms ease-out,
     box-shadow 180ms ease-out;
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: calc(1rem - 1px) 1.5rem;
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible,
 .btn-light:hover,
-.btn-light:focus-visible {
+.btn-light:focus-visible,
+.btn-outline:hover,
+.btn-outline:focus-visible {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.btn-outline:hover,
+.btn-outline:focus-visible {
+  border-color: var(--color-sky);
+  background-color: rgba(110, 168, 255, 0.1);
 }
 
 .btn-primary:hover,
@@ -101,7 +120,8 @@ section { padding-block: 6rem; }
 }
 
 .btn-primary:active,
-.btn-light:active {
+.btn-light:active,
+.btn-outline:active {
   transform: translateY(0) scale(0.98);
   box-shadow: none;
 }
@@ -111,6 +131,13 @@ section { padding-block: 6rem; }
 .btn-light:hover .arrow,
 .btn-light:focus-visible .arrow {
   transform: translateX(4px);
+}
+
+.btn-outline:hover .download-icon,
+.btn-outline:focus-visible .download-icon,
+.more:hover .download-icon,
+.more:focus-visible .download-icon {
+  transform: translateY(2px);
 }
 
 .more {
@@ -207,8 +234,10 @@ section { padding-block: 6rem; }
 
   .nav-brand,
   .arrow,
+  .download-icon,
   .btn-primary,
   .btn-light,
+  .btn-outline,
   .more,
   .link-inline,
   .project-card,
@@ -223,6 +252,9 @@ section { padding-block: 6rem; }
   .btn-light:hover,
   .btn-light:focus-visible,
   .btn-light:active,
+  .btn-outline:hover,
+  .btn-outline:focus-visible,
+  .btn-outline:active,
   .more:hover,
   .more:focus-visible,
   .more:active,
@@ -234,8 +266,12 @@ section { padding-block: 6rem; }
   .btn-primary:focus-visible .arrow,
   .btn-light:hover .arrow,
   .btn-light:focus-visible .arrow,
+  .btn-outline:hover .download-icon,
+  .btn-outline:focus-visible .download-icon,
   .more:hover .arrow,
   .more:focus-visible .arrow,
+  .more:hover .download-icon,
+  .more:focus-visible .download-icon,
   .link-inline:hover .arrow,
   .link-inline:focus-visible .arrow {
     transform: none !important;
