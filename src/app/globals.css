@@ -1,11 +1,243 @@
 @import "tailwindcss";
-@theme { --font-sans: "Space Grotesk Variable", system-ui, sans-serif; --color-ink:#212329; --color-slab:#282b33; --color-blue:#1463e0; --color-mist:#b4b8c2; --color-sky:#6ea8ff; }
+@theme {
+  --font-sans: "Space Grotesk Variable", system-ui, sans-serif;
+  --color-ink: #212329;
+  --color-slab: #282b33;
+  --color-blue: #1463e0;
+  --color-mist: #b4b8c2;
+  --color-sky: #6ea8ff;
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
 body { background: var(--color-ink); color: #fff; }
 :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; }
 .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
-.more { display: inline-block; border-bottom: 1px solid #ffffff55; padding-block: .5rem; font-weight: 600; transition: border-color .2s; }
-.more:hover { border-color: var(--color-sky); }
 h2 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
 section { padding-block: 6rem; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Hero entrance sequence (CSS-first so content paints immediately even if JS is slow or fails) */
+@keyframes hero-line-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes hero-rise-in {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hero-photo-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes hero-aside-in {
+  from { opacity: 0; transform: translate3d(16px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.hero-line {
+  animation-name: hero-line-in;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+.hero-rise {
+  animation-name: hero-rise-in;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+.hero-photo {
+  animation-name: hero-photo-in;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+.hero-aside {
+  animation-name: hero-aside-in;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+}
+
+/* Interactive buttons & links (180-200ms ease-out) */
+.nav-brand {
+  display: inline-block;
+  transition: opacity 180ms ease-out, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-brand:hover { opacity: 0.9; }
+.nav-brand:active { transform: translateY(1px); }
+
+.arrow {
+  display: inline-block;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary,
+.btn-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 1rem 1.75rem;
+  font-weight: 600;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible,
+.btn-light:hover,
+.btn-light:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  filter: brightness(1.06);
+}
+
+.btn-primary:active,
+.btn-light:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: none;
+}
+
+.btn-primary:hover .arrow,
+.btn-primary:focus-visible .arrow,
+.btn-light:hover .arrow,
+.btn-light:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid #ffffff55;
+  padding-block: .5rem;
+  font-weight: 600;
+  transition:
+    border-color 180ms ease-out,
+    color 180ms ease-out,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.more:hover,
+.more:focus-visible {
+  border-color: var(--color-sky);
+  transform: translateY(-1px);
+}
+
+.more:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.more:hover .arrow,
+.more:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
+.link-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition:
+    color 180ms ease-out,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-inline:hover,
+.link-inline:focus-visible {
+  color: var(--color-sky);
+}
+
+.link-inline:active {
+  transform: translateY(1px);
+}
+
+.link-inline:hover .arrow,
+.link-inline:focus-visible .arrow {
+  transform: translateX(3px);
+}
+
+/* Project cards: subtle lift + growing blue top line on hover and keyboard focus */
+.project-card {
+  position: relative;
+  padding-top: calc(1.5rem + 2px);
+  border-radius: 2px;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 4px;
+  background: var(--color-blue);
+  transform-origin: top;
+  transform: scaleY(0.5);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover,
+.project-card:focus-visible,
+.project-card:focus-within {
+  transform: translateY(-4px);
+}
+
+.project-card:hover .project-card-line,
+.project-card:focus-visible .project-card-line,
+.project-card:focus-within .project-card-line {
+  transform: scaleY(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .hero-line,
+  .hero-rise,
+  .hero-photo,
+  .hero-aside {
+    animation: none !important;
+  }
+
+  .nav-brand,
+  .arrow,
+  .btn-primary,
+  .btn-light,
+  .more,
+  .link-inline,
+  .project-card,
+  .project-card-line {
+    transition: none !important;
+  }
+
+  .nav-brand:active,
+  .btn-primary:hover,
+  .btn-primary:focus-visible,
+  .btn-primary:active,
+  .btn-light:hover,
+  .btn-light:focus-visible,
+  .btn-light:active,
+  .more:hover,
+  .more:focus-visible,
+  .more:active,
+  .link-inline:active,
+  .project-card:hover,
+  .project-card:focus-visible,
+  .project-card:focus-within,
+  .btn-primary:hover .arrow,
+  .btn-primary:focus-visible .arrow,
+  .btn-light:hover .arrow,
+  .btn-light:focus-visible .arrow,
+  .more:hover .arrow,
+  .more:focus-visible .arrow,
+  .link-inline:hover .arrow,
+  .link-inline:focus-visible .arrow {
+    transform: none !important;
+  }
+}
