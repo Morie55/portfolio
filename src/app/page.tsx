@@ -84,16 +84,32 @@ export default function Page() {
             <StaggerGroup className="grid gap-x-10 gap-y-12 md:grid-cols-2">
               {projects.map((p) => (
                 <StaggerItem key={p.name}>
-                  <article className="border-t-2 border-blue pt-6">
-                    <h3 className="text-2xl font-semibold">{p.name}</h3>
-                    <p className="mt-3 text-mist">{p.text}</p>
-                    <p className="mt-3 text-sm text-sky">{p.stack}</p>
-                    {p.url && (
-                      <a href={p.url} className="more mt-3">
-                        <span>View project</span>
+                  {p.url ? (
+                    <article className="h-full">
+                      <a
+                        href={p.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group block h-full border-t-2 border-blue pt-6 hover:border-sky focus-visible:border-sky"
+                      >
+                        <h3 className="text-2xl font-semibold group-hover:text-sky group-focus-visible:text-sky">
+                          {p.name}
+                        </h3>
+                        <p className="mt-3 text-mist">{p.text}</p>
+                        <p className="mt-3 text-sm text-sky">{p.stack}</p>
+                        <span className="more mt-3 text-white group-hover:border-sky group-focus-visible:border-sky">
+                          <span>Visit website</span>
+                          <span aria-hidden="true">↗</span>
+                        </span>
                       </a>
-                    )}
-                  </article>
+                    </article>
+                  ) : (
+                    <article className="border-t-2 border-blue pt-6">
+                      <h3 className="text-2xl font-semibold">{p.name}</h3>
+                      <p className="mt-3 text-mist">{p.text}</p>
+                      <p className="mt-3 text-sm text-sky">{p.stack}</p>
+                    </article>
+                  )}
                 </StaggerItem>
               ))}
             </StaggerGroup>

@@ -14,8 +14,8 @@ export const skills = [
 ];
 export const projects = [
   { name: "JULA POS", stack: "React Native, Expo, Node.js, MongoDB, SQLite", text: "Mobile point of sale for sales, inventory and multiple stores. Offline-first, so selling continues when the connection drops.", url: "" },
-  { name: "StartUpSL", stack: "Next.js, TypeScript, MongoDB, Clerk", text: "Connects startups and investors, with fundraising tools, user access and contributions to secure data rooms.", url: "" },
-  { name: "Employee Appraisal System", stack: "React, Next.js", text: "Performance evaluations and an admin dashboard with role-based access.", url: "" },
+  { name: "StartUpSL", stack: "Next.js, TypeScript, MongoDB, Clerk", text: "Connects startups and investors, with fundraising tools, user access and contributions to secure data rooms.", url: "https://startupsl.com" },
+  { name: "Employee Appraisal System", stack: "React, Next.js", text: "Performance evaluations and an admin dashboard with role-based access.", url: "https://bsl-appraisal-system.vercel.app" },
   { name: "Institutional ID Management", stack: "Desktop and web", text: "Student and staff records with ID card generation.", url: "" },
 ];
 export const experience = [
